@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self';">
+  <title>BTC Advisor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo">
+        <span class="btc-symbol">₿</span>
+        <span class="app-name">BTC ADVISOR</span>
+      </div>
+      <button class="btn-binance" id="btnBinance">Buy on Binance ↗</button>
+    </header>
+
+    <!-- Price -->
+    <section class="price-section">
+      <div class="price" id="btcPrice">$––,–––</div>
+      <div class="price-sub">Bitcoin · USD</div>
+      <div class="last-updated" id="lastUpdated">Fetching data…</div>
+    </section>
+
+    <!-- 3-column metrics -->
+    <section class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-label">24H Change</div>
+        <div class="metric-value neutral" id="change24h">––%</div>
+        <div class="metric-sub" id="change24hSub">—</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">7D Change</div>
+        <div class="metric-value neutral" id="change7d">––%</div>
+        <div class="metric-sub" id="change7dSub">—</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">RSI-14</div>
+        <div class="metric-value neutral" id="rsiValue">––</div>
+        <div class="metric-sub" id="rsiSub">—</div>
+      </div>
+    </section>
+
+    <!-- Fear & Greed -->
+    <section class="card fng-section">
+      <span class="section-title">Fear &amp; Greed Index</span>
+      <div class="fng-row">
+        <div class="fng-track">
+          <div class="fng-fill" id="fngFill"></div>
+        </div>
+        <div class="fng-num" id="fngNum">––</div>
+      </div>
+      <div class="fng-label" id="fngLabel">—</div>
+    </section>
+
+    <!-- Signal -->
+    <section class="card signal-section" id="signalSection">
+      <div class="signal-header">
+        <span class="section-title">Signal</span>
+        <span class="signal-badge hold" id="signalBadge">HOLD</span>
+      </div>
+      <div class="signal-meta" id="signalMeta">Score: — · DCA: —</div>
+      <ul class="factors" id="factorList"></ul>
+    </section>
+
+    <!-- Buy days -->
+    <section class="card days-section">
+      <span class="section-title">Best Buy Days</span>
+      <div class="days-row">
+        <div class="day" data-day="1">Mon</div>
+        <div class="day best" data-day="2">Tue</div>
+        <div class="day best" data-day="3">Wed</div>
+        <div class="day" data-day="4">Thu</div>
+        <div class="day" data-day="5">Fri</div>
+        <div class="day" data-day="6">Sat</div>
+        <div class="day" data-day="0">Sun</div>
+      </div>
+    </section>
+
+    <!-- DCA config -->
+    <section class="card config-section">
+      <span class="section-title">DCA Settings</span>
+      <div class="config-row">
+        <div class="config-item">
+          <label for="baseAmount">Base Buy</label>
+          <div class="input-wrap">
+            <span class="input-pre">$</span>
+            <input type="number" id="baseAmount" min="1" step="50" value="300">
+          </div>
+        </div>
+        <div class="config-item">
+          <label for="strongAmount">Strong Buy</label>
+          <div class="input-wrap">
+            <span class="input-pre">$</span>
+            <input type="number" id="strongAmount" min="1" step="50" value="550">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Actions -->
+    <section class="actions-section">
+      <button class="btn btn-primary" id="btnCheck">Check Now</button>
+      <button class="btn btn-secondary" id="btnSave">Save Settings</button>
+      <label class="toggle-label">
+        <span>Auto-start</span>
+        <div class="toggle">
+          <input type="checkbox" id="autoStart">
+          <span class="slider"></span>
+        </div>
+      </label>
+    </section>
+
+  </div>
+  <script src="renderer.js"></script>
+</body>
+</html>
